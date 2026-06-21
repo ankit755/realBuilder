@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    @apply text-brand-text antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .section-label {
+    @apply text-2xs font-bold tracking-[3px] uppercase text-brand-gold mb-3 block;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-extrabold text-brand-black leading-tight;
+  }
+
+  .section-sub {
+    @apply text-brand-muted leading-relaxed max-w-xl;
+  }
+
+  /* Subtle diagonal texture on dark sections */
+  .forest-texture {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.02) 0px,
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  }
+}
