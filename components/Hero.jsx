@@ -6,17 +6,17 @@ export default function Hero() {
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1600&q=80')" }}
+        style={{ backgroundImage: "url('/completed-exterior-1.jpeg')" }}
       >
-        <div className="absolute inset-0 bg-brand-black/70 forest-texture" />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-brand-black/45 forest-texture" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/40 to-transparent" />
       </div>
 
-      {/* Floating badge — desktop only */}
+      {/* Floating rating badge — desktop only */}
       <div className="absolute top-28 right-12 hidden md:flex flex-col items-center text-center z-10">
         <div className="w-24 h-24 rounded-full border border-brand-gold/30 flex flex-col items-center justify-center">
-          <strong className="text-2xl font-extrabold text-brand-gold leading-none">12+</strong>
-          <span className="text-[9px] text-white/50 uppercase tracking-widest mt-0.5 leading-tight">Years<br/>on site</span>
+          <strong className="text-2xl font-extrabold text-brand-gold leading-none">{siteConfig.rating}★</strong>
+          <span className="text-[9px] text-white/50 uppercase tracking-widest mt-0.5 leading-tight">Client<br/>Satisfaction</span>
         </div>
       </div>
 
@@ -32,28 +32,46 @@ export default function Hero() {
 
         {/* Headline */}
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.06] tracking-tight mb-3 md:mb-6 max-w-3xl">
-          Building Spaces <br className="hidden md:block" />
-          That <em className="not-italic text-brand-gold">Work</em> For You
+          Build Better. <br className="hidden md:block" />
+          Spend <em className="not-italic text-brand-gold">Smarter.</em>
         </h1>
+        <p className="text-white text-lg md:text-2xl font-semibold mb-3 md:mb-4 max-w-2xl">
+          Premium Construction at Honest Prices.
+        </p>
 
         {/* Subheadline */}
-        <p className="text-white/60 text-sm md:text-lg max-w-xl mb-6 md:mb-10 leading-relaxed">
+        <p className="text-white/60 text-sm md:text-lg max-w-xl mb-6 md:mb-8 leading-relaxed">
           {siteConfig.subTagline}
         </p>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-8 md:mb-16">
-          <a href="#contact"
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
+          <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`}
             className="inline-flex items-center justify-center gap-2 bg-brand-gold text-brand-dark font-bold text-sm px-6 py-3.5 md:py-4 rounded hover:bg-brand-gold-dark transition-colors w-full sm:w-auto">
-            Get a Free Quote
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
+            📞 Book Free Site Visit
           </a>
-          <a href="#projects"
-            className="text-white/50 text-sm hover:text-white transition-colors underline underline-offset-4 text-center">
-            Browse my work first ↓
+          <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white font-bold text-sm px-6 py-3.5 md:py-4 rounded hover:bg-white/20 transition-colors w-full sm:w-auto">
+            💬 Get Instant WhatsApp Quote
           </a>
+          <a href="#live-projects"
+            className="text-white/60 text-sm hover:text-white transition-colors underline underline-offset-4 text-center">
+            ▶️ Watch Our Projects
+          </a>
+        </div>
+
+        {/* Trust line */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-8 md:mb-16 text-white/50 text-xs md:text-sm">
+          <span>Trusted by Homeowners &amp; Businesses</span>
+          <span className="text-brand-gold">★★★★★ {siteConfig.rating}/5 Client Satisfaction</span>
+          {siteConfig.trustPoints.map((point) => (
+            <span key={point} className="flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c4a882" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              {point}
+            </span>
+          ))}
         </div>
 
         {/* Stats row */}

@@ -2,6 +2,7 @@
 // Fix #12: Removed filter tabs (too few projects per category — looks sparse).
 //           Replaced with project detail labels for credibility.
 import projects from '../data/projects'
+import siteConfig from '../data/siteConfig'
 
 export default function Projects() {
   return (
@@ -28,7 +29,7 @@ export default function Projects() {
               >
                 <img
                   src={project.image}
-                  alt={`${project.title} — ${project.category} project by Ankit Pandey in ${project.location}`}
+                  alt={`${project.title} — ${project.category} project by ${siteConfig.name} in ${project.location}`}
                   loading="lazy"
                   className="w-full object-cover group-hover:scale-105 transition-transform duration-500"
                   style={{

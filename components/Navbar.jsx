@@ -6,6 +6,7 @@ const navLinks = [
   { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
   { label: 'Process',  href: '#process' },
+  { label: 'FAQ',      href: '#faq' },
 ]
 
 export default function Navbar() {
@@ -47,7 +48,7 @@ export default function Navbar() {
               <span className={`block font-extrabold text-[15px] tracking-tight transition-colors ${
                 scrolled ? 'text-brand-black' : 'text-white'
               }`}>
-                ANKIT PANDEY
+                {siteConfig.name.toUpperCase()}
               </span>
               <span className={`block text-[10px] tracking-[2.5px] uppercase font-medium mt-[3px] transition-colors ${
                 scrolled ? 'text-brand-gold' : 'text-white/50'
@@ -156,7 +157,7 @@ export default function Navbar() {
 
         {/* Contact details at bottom */}
         <div className="border-t border-white/10 pt-8 space-y-1">
-          <p className="text-white/40 text-sm">{siteConfig.phone}</p>
+          <p className="text-white/40 text-sm">{siteConfig.phone} · {siteConfig.phone2}</p>
           <p className="text-white/40 text-sm">{siteConfig.email}</p>
           <p className="text-white/40 text-sm">{siteConfig.location}</p>
         </div>

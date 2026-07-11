@@ -1,9 +1,10 @@
 const steps = [
-  { num: '01', title: 'Free Consultation', desc: 'We talk through your vision, requirements, and budget. No obligation — just an honest conversation.' },
-  { num: '02', title: 'Detailed Quote',    desc: 'You get a full itemised estimate — materials, labour, timeline — before anything begins. No hidden costs.' },
-  { num: '03', title: 'Build Phase',       desc: "Work begins on schedule. You get milestone updates throughout. I'm on site every day, not a sub." },
-  { num: '04', title: 'Handover',          desc: 'Final walkthrough together, snag list cleared, keys handed over. You move in with full peace of mind.' },
-  { num: '05', title: 'Post-Handover Support', desc: "Every project includes a 90-day defect liability period. If anything isn't right, I fix it — no arguments, no extra invoice.", highlight: true },
+  { num: '01', title: 'Free Site Visit',        desc: 'We visit your site, walk through your requirements and budget. No cost, no obligation.' },
+  { num: '02', title: 'BOQ & Detailed Quotation', desc: 'A full itemised Bill of Quantities — materials, labour, timeline — before anything begins. No hidden costs.' },
+  { num: '03', title: 'Material Selection',     desc: 'You approve every material against our standards before we procure — no surprise substitutions.' },
+  { num: '04', title: 'Execution & Daily Updates', desc: "Work begins on schedule. You get daily progress photos, not just milestone updates. We're on site every day, not a sub." },
+  { num: '05', title: 'Final Inspection & Handover', desc: 'Final walkthrough together, snag list cleared, keys handed over. You move in with full peace of mind.' },
+  { num: '06', title: 'Post-Handover Support', desc: "Every project includes a 90-day defect liability period. If anything isn't right, we fix it — no arguments, no extra invoice.", highlight: true },
 ]
 
 export default function Process() {
@@ -24,7 +25,7 @@ export default function Process() {
         </div>
 
         {/* Steps — horizontal scroll on mobile */}
-        <div className="grid md:grid-cols-5 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {steps.map((step) => (
             <div key={step.num}
               className={`rounded-xl p-6 border transition-colors ${

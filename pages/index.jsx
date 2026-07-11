@@ -5,9 +5,13 @@ import Hero from '../components/Hero'
 import About from '../components/About'
 import Services from '../components/Services'
 import PricingCallout from '../components/PricingCallout'
+import MaterialStandards from '../components/MaterialStandards'
+import LiveProjects from '../components/LiveProjects'
 import Projects from '../components/Projects'
 import Process from '../components/Process'
 import Testimonials from '../components/Testimonials'
+import FAQ from '../components/FAQ'
+import FinalCTA from '../components/FinalCTA'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
 import BackToTop from '../components/BackToTop'
@@ -25,11 +29,13 @@ const jsonLd = {
   priceRange: '₹₹',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: siteConfig.city,
-    addressRegion: 'Maharashtra',
-    addressCountry: 'IN',
+    streetAddress: siteConfig.address.street,
+    addressLocality: siteConfig.address.locality,
+    addressRegion: siteConfig.address.region,
+    postalCode: siteConfig.address.postalCode,
+    addressCountry: siteConfig.address.country,
   },
-  areaServed: ['Maharashtra', 'Gujarat', 'Delhi NCR'],
+  areaServed: ['Jharkhand', 'West Bengal', 'Odisha'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Construction & Renovation Services',
@@ -86,9 +92,13 @@ export default function Home() {
         <About />
         <Services />
         <PricingCallout />
+        <MaterialStandards />
+        <LiveProjects />
         <Projects />
         <Process />
         <Testimonials />
+        <FAQ />
+        <FinalCTA />
         <Contact />
       </main>
       <Footer />

@@ -10,7 +10,7 @@ export default function Footer() {
           {' '}· Builder &amp; Construction Specialist
         </p>
         <div className="flex items-center gap-6">
-          <a href={`tel:${siteConfig.phone}`} className="hover:text-white transition-colors">{siteConfig.phone}</a>
+          <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} className="hover:text-white transition-colors">{siteConfig.phone}</a>
           <a href={`mailto:${siteConfig.email}`} className="hover:text-white transition-colors">{siteConfig.email}</a>
         </div>
       </div>

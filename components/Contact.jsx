@@ -37,10 +37,10 @@ export default function Contact() {
         <div className="mb-14">
           <p className="section-label">Get in Touch</p>
           <h2 className="text-4xl font-extrabold text-white leading-tight mb-4">
-            Get Your Free Site Assessment<br />— I'll Call You Within 24 Hours
+            Get Your Free Site Assessment<br />— We'll Call You Within 24 Hours
           </h2>
           <p className="text-white/50 max-w-xl">
-            Tell me about your project below. I'll assess it and give you a realistic ballpark on the call — no obligation.
+            Tell us about your project below. We'll assess it and give you a realistic ballpark on the call — no obligation.
           </p>
         </div>
 
@@ -53,10 +53,10 @@ export default function Contact() {
             </h3>
 
             {[
-              { icon: PhoneIcon, label: 'Phone / WhatsApp', value: siteConfig.phone },
+              { icon: PhoneIcon, label: 'Phone / WhatsApp', value: `${siteConfig.phone} · ${siteConfig.phone2}` },
               { icon: MailIcon,  label: 'Email',            value: siteConfig.email },
               { icon: PinIcon,   label: 'Location',         value: siteConfig.location },
-              { icon: ClockIcon, label: 'Response Time',    value: 'I call back within 24 hours' },
+              { icon: ClockIcon, label: 'Response Time',    value: 'We call back within 24 hours' },
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-4 mb-6">
                 <div className="w-11 h-11 bg-white/5 border border-brand-gold/30 rounded-lg flex items-center justify-center flex-shrink-0 text-brand-gold">
@@ -79,7 +79,7 @@ export default function Contact() {
                 <div className="text-5xl mb-4">✅</div>
                 <p className="font-semibold text-brand-black">Request received!</p>
                 <p className="text-sm text-gray-500 mt-1">
-                  I'll call you within 24 hours to discuss your project.
+                  We'll call you within 24 hours to discuss your project.
                 </p>
               </div>
             ) : (
@@ -129,7 +129,7 @@ export default function Contact() {
                   Request My Free Consultation →
                 </button>
                 <p className="text-xs text-gray-400 text-center mt-1">
-                  No obligation. I'll assess your project and give a ballpark figure on the call.
+                  No obligation. We'll assess your project and give a ballpark figure on the call.
                 </p>
               </form>
             )}

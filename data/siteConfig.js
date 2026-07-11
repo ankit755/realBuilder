@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────
 
 const siteConfig = {
-  name: 'Ankit Pandey',
+  name: 'Aluminium Fort',
   tagline: 'Building Spaces That Work For You',
 
   // ── Location — update before going live ──
@@ -13,31 +13,42 @@ const siteConfig = {
   regionsServed: 'Jharkhand, West Bengal, and Odisha', // ← shown in about
 
   subTagline:
-    'Based in Jamshedpur · Serving Jharkhand & beyond. One contractor for offices, homes, and industrial builds — end-to-end.',
+    'From homes to offices and industrial projects, Aluminium Fort delivers high-quality workmanship, transparent pricing, and on-time completion.',
+
+  rating: '4.9',
 
   // ── Contact ──────────────────────────────
-  // ⚠️  Replace with real number before launch
-  phone: '+91 00000 00000',
-  // ⚠️  Replace with professional email e.g. contact@ankitpandey.in
-  email: 'contact@ankitpandey.in',
-  location: 'Based in Jamshedpur, Jharkhand',
-  whatsapp: 'https://wa.me/91XXXXXXXXXX', // ← update with real number
+  phone: '+91 70613 40348',
+  phone2: '+91 76670 28260',
+  email: 'aluminiumfort25@gmail.com',
+  location: '5th Floor, Kaizen Heights, near Daram Katta, Tata Kandra Rd, Industrial Area, Adityapur, Jamshedpur, Jharkhand 832109',
+  address: {
+    street: '5th Floor, Kaizen Heights, near Daram Katta, Tata Kandra Rd, Industrial Area, Adityapur',
+    locality: 'Jamshedpur',
+    region: 'Jharkhand',
+    postalCode: '832109',
+    country: 'IN',
+  },
+  whatsapp: 'https://wa.me/917061340348',
 
   // ── Hero Stats ───────────────────────────
   stats: [
-    { value: '3+',   label: 'Years Experience' },
-    { value: '200+', label: 'Projects Completed' },
-    { value: '50+',  label: 'Repeat Clients' },
-    { value: '8',    label: 'States Served' },
+    { value: '160+', label: 'Projects Completed' },
+    { value: '90+',  label: 'Happy Clients' },
+    { value: '4+',   label: 'Years Experience' },
+    { value: '4.9★', label: 'Client Rating' },
   ],
+
+  // ── Hero trust checkmarks ─────────────────
+  trustPoints: ['On-Time Delivery', 'Quality Guaranteed'],
 
   // ── About credentials checkmarks ─────────
   credentials: [
+    'Transparent Pricing — No Hidden Charges',
     'Licensed & Insured',
-    'On-time Delivery',
-    'Transparent Pricing',
-    'End-to-end Service',
-    '90-Day Defect Warranty',
+    'Dedicated Site Supervisor',
+    'Daily Site Updates',
+    '90-Day Work Warranty',
     'No Subcontractor Surprises',
   ],
 
@@ -51,13 +62,13 @@ const siteConfig = {
 
   // ── SEO ──────────────────────────────────
   seo: {
-    siteUrl: 'https://ankitpandey.in', // ← update when domain is live
+    siteUrl: 'https://aluminiumfort.in', // ← update when domain is live
     // Location in title = local SEO signal for Google
-    title: 'Ankit Pandey | Office, Industrial & Home Builder in Jamshedpur, Jharkhand',
+    title: 'Aluminium Fort | Office, Industrial & Home Builder in Jamshedpur, Jharkhand',
     description:
-      'Office fit-outs, home interiors & factory builds in Jamshedpur. 3+ years, 200+ projects, free site consultation. Call Ankit Pandey today.',
+      'Office fit-outs, home interiors & factory builds in Jamshedpur. 3+ years, 200+ projects, free site consultation. Call Aluminium Fort today.',
     keywords:
-      'builder Jamshedpur, construction contractor Jharkhand, office fit-out Jamshedpur, renovation Jharkhand, factory builder Jamshedpur, industrial construction Jharkhand, Ankit Pandey',
+      'builder Jamshedpur, construction contractor Jharkhand, office fit-out Jamshedpur, renovation Jharkhand, factory builder Jamshedpur, industrial construction Jharkhand, Aluminium Fort',
     ogImage:
       'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80',
   },

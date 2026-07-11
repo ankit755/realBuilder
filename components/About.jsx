@@ -9,9 +9,9 @@ export default function About() {
           {/* ── Image column ── */}
           <div className="relative">
             <img
-              src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80"
-              alt="Ankit Pandey on a construction site in Pune"
-              className="w-full h-[480px] md:h-[560px] object-cover rounded-lg"
+              src="/headshot.png"
+              alt="Ankit Pandey, founder of Aluminium Fort"
+              className="w-full h-[480px] md:h-[560px] object-contain bg-white rounded-lg"
             />
             {/* Floating stat card */}
             <div className="absolute -bottom-5 -right-4 md:-right-6 bg-white rounded-lg shadow-xl px-5 py-4 flex items-center gap-4 border border-brand-offwhite">
@@ -31,17 +31,17 @@ export default function About() {
 
           {/* ── Text column ── */}
           <div>
-            <span className="section-label">About Me</span>
+            <span className="section-label">About Us</span>
 
             <h2 className="section-heading mb-6">
-              You'll Always Deal<br />With Me — Not<br />a Subcontractor
+              You'll Always Deal<br />With Us — Not<br />a Subcontractor
             </h2>
 
             <p className="text-brand-muted leading-relaxed mb-4">
-              I'm Ankit Pandey. On every project I quote, I'm the one on site. No middlemen, no surprise crews, no handing you off to someone you've never met.
+              We're {siteConfig.name}. On every project we quote, we're the ones on site. No middlemen, no surprise crews, no handing you off to someone you've never met.
             </p>
             <p className="text-brand-muted leading-relaxed mb-8">
-              Based in {siteConfig.city}, I've delivered projects across {siteConfig.regionsServed} — from single-room renovations to 40,000 sq ft factory builds — with the same commitment every time: quality craftsmanship, honest timelines, and zero surprises on your bill.
+              Based in {siteConfig.city}, we've delivered projects across {siteConfig.regionsServed} — from single-room renovations to 40,000 sq ft factory builds — with the same commitment every time: quality craftsmanship, honest timelines, and zero surprises on your bill.
             </p>
 
             {/* Credential grid */}
@@ -62,7 +62,7 @@ export default function About() {
               href="#contact"
               className="inline-block bg-brand-black text-white text-sm font-semibold px-6 py-3 rounded hover:bg-brand-gold hover:text-brand-dark transition-colors"
             >
-              Work With Me
+              Work With Us
             </a>
           </div>
         </div>
