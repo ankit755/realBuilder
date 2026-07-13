@@ -1,6 +1,11 @@
 import siteConfig from '../data/siteConfig'
+import translations from '../data/translations'
+import { useLanguage, pick } from '../context/LanguageContext'
 
 export default function About() {
+  const { lang } = useLanguage()
+  const t = translations.about
+
   return (
     <section id="about" className="py-24 bg-brand-offwhite">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -22,7 +27,7 @@ export default function About() {
               </div>
               <div>
                 <strong className="block text-2xl font-extrabold text-brand-black leading-none">100%</strong>
-                <span className="text-[11px] text-brand-muted uppercase tracking-wide">Projects Completed</span>
+                <span className="text-[11px] text-brand-muted uppercase tracking-wide">{pick(lang, t.statLabel)}</span>
               </div>
             </div>
             {/* Decorative vertical line */}
@@ -31,17 +36,17 @@ export default function About() {
 
           {/* ── Text column ── */}
           <div>
-            <span className="section-label">About Us</span>
+            <span className="section-label">{pick(lang, t.label)}</span>
 
             <h2 className="section-heading mb-6">
-              You'll Always Deal<br />With Us — Not<br />a Subcontractor
+              {pick(lang, t.heading)}
             </h2>
 
             <p className="text-brand-muted leading-relaxed mb-4">
-              We're {siteConfig.name}. On every project we quote, we're the ones on site. No middlemen, no surprise crews, no handing you off to someone you've never met.
+              {pick(lang, t.intro, { name: siteConfig.name })}
             </p>
             <p className="text-brand-muted leading-relaxed mb-8">
-              Based in {siteConfig.city}, we've delivered projects across {siteConfig.regionsServed} — from single-room renovations to 40,000 sq ft factory builds — with the same commitment every time: quality craftsmanship, honest timelines, and zero surprises on your bill.
+              {pick(lang, t.body, { city: siteConfig.city, regions: siteConfig.regionsServed })}
             </p>
 
             {/* Credential grid */}
@@ -53,7 +58,7 @@ export default function About() {
                       <polyline points="20 6 9 17 4 12"/>
                     </svg>
                   </div>
-                  <span className="text-sm text-brand-text font-medium">{item}</span>
+                  <span className="text-sm text-brand-text font-medium">{pick(lang, item)}</span>
                 </div>
               ))}
             </div>
@@ -62,7 +67,7 @@ export default function About() {
               href="#contact"
               className="inline-block bg-brand-black text-white text-sm font-semibold px-6 py-3 rounded hover:bg-brand-gold hover:text-brand-dark transition-colors"
             >
-              Work With Us
+              {pick(lang, t.cta)}
             </a>
           </div>
         </div>

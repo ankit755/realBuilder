@@ -3,19 +3,24 @@
 //           Replaced with project detail labels for credibility.
 import projects from '../data/projects'
 import siteConfig from '../data/siteConfig'
+import translations from '../data/translations'
+import { useLanguage, pick } from '../context/LanguageContext'
 
 export default function Projects() {
+  const { lang } = useLanguage()
+  const t = translations.projects
+
   return (
     <section id="projects" className="py-24 bg-brand-black">
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="mb-10">
-          <p className="section-label">Portfolio</p>
+          <p className="section-label">{pick(lang, t.label)}</p>
           <h2 className="text-4xl font-extrabold text-white leading-tight mb-4">
-            Work That Speaks<br />For Itself
+            {pick(lang, t.heading)}
           </h2>
           <p className="text-white/50 max-w-xl">
-            A selection of recent projects — each with real locations and scope.
+            {pick(lang, t.description)}
           </p>
         </div>
 
@@ -29,7 +34,7 @@ export default function Projects() {
               >
                 <img
                   src={project.image}
-                  alt={`${project.title} — ${project.category} project by ${siteConfig.name} in ${project.location}`}
+                  alt={`${pick(lang, project.title)} — ${pick(lang, project.category)} project by ${siteConfig.name} in ${project.location}`}
                   loading="lazy"
                   className="w-full object-cover group-hover:scale-105 transition-transform duration-500"
                   style={{
@@ -40,10 +45,10 @@ export default function Projects() {
 
                 {/* Always-visible label strip at bottom */}
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
-                  <span className="text-brand-gold text-xs font-bold uppercase tracking-widest">{project.category}</span>
-                  <h3 className="text-white font-bold text-sm mt-0.5">{project.title}</h3>
+                  <span className="text-brand-gold text-xs font-bold uppercase tracking-widest">{pick(lang, project.category)}</span>
+                  <h3 className="text-white font-bold text-sm mt-0.5">{pick(lang, project.title)}</h3>
                   <p className="text-white/50 text-xs mt-1">
-                    {project.location} · {project.size} · {project.duration}
+                    {project.location} · {project.size} · {pick(lang, project.duration)}
                   </p>
                 </div>
               </div>

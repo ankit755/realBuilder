@@ -12,8 +12,10 @@ const siteConfig = {
   regionLine: 'Jamshedpur & Jharkhand',  // ← shown in hero
   regionsServed: 'Jharkhand, West Bengal, and Odisha', // ← shown in about
 
-  subTagline:
-    'From homes to offices and industrial projects, Aluminium Fort delivers high-quality workmanship, transparent pricing, and on-time completion.',
+  subTagline: {
+    en: 'From homes to offices and industrial projects, Aluminium Fort delivers high-quality workmanship, transparent pricing, and on-time completion.',
+    hi: 'घरों से लेकर कार्यालयों और औद्योगिक प्रोजेक्ट्स तक, एल्युमिनियम फोर्ट उच्च-गुणवत्ता वाली कारीगरी, पारदर्शी मूल्य निर्धारण, और समय पर पूर्णता प्रदान करता है।',
+  },
 
   rating: '4.9',
 
@@ -33,31 +35,34 @@ const siteConfig = {
 
   // ── Hero Stats ───────────────────────────
   stats: [
-    { value: '160+', label: 'Projects Completed' },
-    { value: '90+',  label: 'Happy Clients' },
-    { value: '4+',   label: 'Years Experience' },
-    { value: '4.9★', label: 'Client Rating' },
+    { value: '160+', label: { en: 'Projects Completed', hi: 'पूर्ण प्रोजेक्ट्स' } },
+    { value: '90+',  label: { en: 'Happy Clients', hi: 'संतुष्ट ग्राहक' } },
+    { value: '4+',   label: { en: 'Years Experience', hi: 'वर्षों का अनुभव' } },
+    { value: '4.9★', label: { en: 'Client Rating', hi: 'ग्राहक रेटिंग' } },
   ],
 
   // ── Hero trust checkmarks ─────────────────
-  trustPoints: ['On-Time Delivery', 'Quality Guaranteed'],
+  trustPoints: [
+    { en: 'On-Time Delivery', hi: 'समय पर डिलीवरी' },
+    { en: 'Quality Guaranteed', hi: 'गुणवत्ता की गारंटी' },
+  ],
 
   // ── About credentials checkmarks ─────────
   credentials: [
-    'Transparent Pricing — No Hidden Charges',
-    'Licensed & Insured',
-    'Dedicated Site Supervisor',
-    'Daily Site Updates',
-    '90-Day Work Warranty',
-    'No Subcontractor Surprises',
+    { en: 'Transparent Pricing — No Hidden Charges', hi: 'पारदर्शी मूल्य — कोई छिपा शुल्क नहीं' },
+    { en: 'Licensed & Insured', hi: 'लाइसेंस प्राप्त एवं बीमित' },
+    { en: 'Dedicated Site Supervisor', hi: 'समर्पित साइट सुपरवाइज़र' },
+    { en: 'Daily Site Updates', hi: 'दैनिक साइट अपडेट' },
+    { en: '90-Day Work Warranty', hi: '90-दिन की कार्य वारंटी' },
+    { en: 'No Subcontractor Surprises', hi: 'कोई सबकॉन्ट्रैक्टर आश्चर्य नहीं' },
   ],
 
   // ── Pricing anchors (directional, not commitments) ──
   pricing: [
-    { type: 'Office Fit-out',        from: '₹850',   unit: '/sq ft' },
-    { type: 'Residential Interior',  from: '₹1,200', unit: '/sq ft' },
-    { type: 'Industrial Build',      from: '₹600',   unit: '/sq ft' },
-    { type: 'Renovation',            from: '₹400',   unit: '/sq ft' },
+    { type: { en: 'Office Fit-out', hi: 'ऑफिस फिट-आउट' },        from: '₹850',   unit: '/sq ft' },
+    { type: { en: 'Residential Interior', hi: 'आवासीय इंटीरियर' },  from: '₹1,200', unit: '/sq ft' },
+    { type: { en: 'Industrial Build', hi: 'औद्योगिक निर्माण' },    from: '₹600',   unit: '/sq ft' },
+    { type: { en: 'Renovation', hi: 'नवीनीकरण' },            from: '₹400',   unit: '/sq ft' },
   ],
 
   // ── SEO ──────────────────────────────────

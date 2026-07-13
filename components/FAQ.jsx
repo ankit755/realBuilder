@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import faq from '../data/faq'
+import translations from '../data/translations'
+import { useLanguage, pick } from '../context/LanguageContext'
 
 export default function FAQ() {
+  const { lang } = useLanguage()
+  const t = translations.faq
   const [openIndex, setOpenIndex] = useState(0)
 
   return (
@@ -9,8 +13,8 @@ export default function FAQ() {
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
 
         <div className="mb-12 text-center">
-          <span className="section-label">Questions</span>
-          <h2 className="section-heading">Frequently Asked Questions</h2>
+          <span className="section-label">{pick(lang, t.label)}</span>
+          <h2 className="section-heading">{pick(lang, t.heading)}</h2>
         </div>
 
         <div className="space-y-3">
@@ -22,7 +26,7 @@ export default function FAQ() {
                   onClick={() => setOpenIndex(isOpen ? -1 : i)}
                   className="w-full flex items-center justify-between gap-4 text-left px-6 py-5"
                 >
-                  <span className="text-sm font-bold text-brand-black">{item.question}</span>
+                  <span className="text-sm font-bold text-brand-black">{pick(lang, item.question)}</span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
@@ -33,7 +37,7 @@ export default function FAQ() {
                 </button>
                 <div className={`grid transition-all duration-300 ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-5 text-sm text-brand-muted leading-relaxed">{item.answer}</p>
+                    <p className="px-6 pb-5 text-sm text-brand-muted leading-relaxed">{pick(lang, item.answer)}</p>
                   </div>
                 </div>
               </div>

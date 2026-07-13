@@ -7,12 +7,43 @@
 // ─────────────────────────────────────────────────────────────
 
 const liveFeed = [
-  { type: 'photo', src: '/completed-exterior-1.jpeg', caption: 'Completed multi-story residential facade', status: 'Completed', featured: true },
-  { type: 'video', src: '/site-video-1.mp4', caption: 'Site walkthrough', status: 'Video' },
-  { type: 'photo', src: '/site-progress-1.jpeg', caption: 'Bamboo scaffolding installation ahead of exterior work', status: 'In Progress' },
-  { type: 'photo', src: '/site-progress-2.jpeg', caption: 'Structural brickwork and rooftop plumbing in progress', status: 'In Progress' },
-  { type: 'photo', src: '/site-progress-3.jpeg', caption: 'Safety netting installed on scaffolding for exterior work', status: 'In Progress' },
-  { type: 'photo', src: '/completed-interior-1.jpeg', caption: 'Interior paint and flooring finish', status: 'Completed' },
+  {
+    type: 'photo',
+    src: '/completed-exterior-1.jpeg',
+    caption: { en: 'Completed multi-story residential facade', hi: 'पूर्ण बहु-मंजिला आवासीय भवन का अग्रभाग' },
+    status: { en: 'Completed', hi: 'पूर्ण' },
+    featured: true,
+  },
+  {
+    type: 'video',
+    src: '/site-video-1.mp4',
+    caption: { en: 'Site walkthrough', hi: 'साइट वॉकथ्रू' },
+    status: { en: 'Video', hi: 'वीडियो' },
+  },
+  {
+    type: 'photo',
+    src: '/site-progress-1.jpeg',
+    caption: { en: 'Bamboo scaffolding installation ahead of exterior work', hi: 'बाहरी काम से पहले बांस की स्कैफोल्डिंग लगाई जा रही है' },
+    status: { en: 'In Progress', hi: 'निर्माणाधीन' },
+  },
+  {
+    type: 'photo',
+    src: '/site-progress-2.jpeg',
+    caption: { en: 'Structural brickwork and rooftop plumbing in progress', hi: 'संरचनात्मक ईंट का काम और छत की प्लंबिंग जारी है' },
+    status: { en: 'In Progress', hi: 'निर्माणाधीन' },
+  },
+  {
+    type: 'photo',
+    src: '/site-progress-3.jpeg',
+    caption: { en: 'Safety netting installed on scaffolding for exterior work', hi: 'बाहरी काम के लिए स्कैफोल्डिंग पर सुरक्षा जाल लगाया गया' },
+    status: { en: 'In Progress', hi: 'निर्माणाधीन' },
+  },
+  {
+    type: 'photo',
+    src: '/completed-interior-1.jpeg',
+    caption: { en: 'Interior paint and flooring finish', hi: 'इंटीरियर पेंट और फ्लोरिंग फिनिश' },
+    status: { en: 'Completed', hi: 'पूर्ण' },
+  },
 ]
 
 export default liveFeed

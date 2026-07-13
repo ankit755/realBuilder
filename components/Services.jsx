@@ -1,4 +1,6 @@
 import services from '../data/services'
+import translations from '../data/translations'
+import { useLanguage, pick } from '../context/LanguageContext'
 
 const icons = {
   1: <path d="M3 3h18v18H3V3zm6 18V12h6v9M3 9h18M9 3v6M15 3v6" />,
@@ -17,6 +19,9 @@ const Icon = ({ id }) => (
 )
 
 export default function Services() {
+  const { lang } = useLanguage()
+  const t = translations.services
+
   return (
     <section id="services" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -24,13 +29,13 @@ export default function Services() {
         {/* Header — split layout */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div>
-            <span className="section-label">What I Do</span>
+            <span className="section-label">{pick(lang, t.label)}</span>
             <h2 className="section-heading">
-              Full-Spectrum<br />Construction &amp;<br />Renovation Services
+              {pick(lang, t.heading)}
             </h2>
           </div>
           <p className="text-brand-muted max-w-sm md:text-right leading-relaxed text-sm pb-1">
-            From a single-room renovation to a 40,000 sq ft factory build — same contractor, same standards, no subcontracting surprises.
+            {pick(lang, t.description)}
           </p>
         </div>
 
@@ -50,8 +55,8 @@ export default function Services() {
                 <Icon id={s.id} />
               </div>
 
-              <h3 className="text-base font-bold text-brand-black mb-2">{s.title}</h3>
-              <p className="text-sm text-brand-muted leading-relaxed">{s.description}</p>
+              <h3 className="text-base font-bold text-brand-black mb-2">{pick(lang, s.title)}</h3>
+              <p className="text-sm text-brand-muted leading-relaxed">{pick(lang, s.description)}</p>
             </div>
           ))}
         </div>

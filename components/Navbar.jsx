@@ -1,15 +1,19 @@
 import { useState, useEffect } from 'react'
 import siteConfig from '../data/siteConfig'
+import translations from '../data/translations'
+import { useLanguage, pick } from '../context/LanguageContext'
 
 const navLinks = [
-  { label: 'About',    href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Process',  href: '#process' },
-  { label: 'FAQ',      href: '#faq' },
+  { key: 'about',    href: '#about' },
+  { key: 'services', href: '#services' },
+  { key: 'projects', href: '#projects' },
+  { key: 'process',  href: '#process' },
+  { key: 'faq',      href: '#faq' },
 ]
 
 export default function Navbar() {
+  const { lang, setLang } = useLanguage()
+  const t = translations.nav
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -53,22 +57,22 @@ export default function Navbar() {
               <span className={`block text-[10px] tracking-[2.5px] uppercase font-medium mt-[3px] transition-colors ${
                 scrolled ? 'text-brand-gold' : 'text-white/50'
               }`}>
-                Builder &amp; Contractor
+                {pick(lang, t.tagline)}
               </span>
             </div>
           </a>
 
           {/* Desktop links */}
           <div className="hidden lg:flex items-center gap-9">
-            {navLinks.map(({ label, href }) => (
+            {navLinks.map(({ key, href }) => (
               <a
-                key={label}
+                key={key}
                 href={href}
                 className={`relative text-[12px] font-semibold uppercase tracking-[1.2px] group/link transition-colors ${
                   scrolled ? 'text-gray-500 hover:text-brand-black' : 'text-white/70 hover:text-white'
                 }`}
               >
-                {label}
+                {pick(lang, t[key])}
                 <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-brand-gold group-hover/link:w-full transition-all duration-300" />
               </a>
             ))}
@@ -84,6 +88,17 @@ export default function Navbar() {
             >
               {siteConfig.phone}
             </a>
+            <button
+              onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
+              aria-label="Toggle language"
+              className={`text-[12px] font-bold uppercase tracking-wider px-3 py-2 rounded border transition-colors ${
+                scrolled
+                  ? 'border-gray-200 text-brand-muted hover:border-brand-gold hover:text-brand-black'
+                  : 'border-white/30 text-white/70 hover:text-white hover:border-white'
+              }`}
+            >
+              {lang === 'en' ? 'हिं' : 'EN'}
+            </button>
             <a
               href="#contact"
               className={`text-[12px] font-bold uppercase tracking-wider px-5 py-2.5 rounded transition-colors ${
@@ -92,7 +107,7 @@ export default function Navbar() {
                   : 'bg-white text-brand-black hover:bg-brand-gold'
               }`}
             >
-              Get a Quote
+              {pick(lang, t.getQuote)}
             </a>
           </div>
 
@@ -139,9 +154,9 @@ export default function Navbar() {
 
         {/* Menu links */}
         <nav className="space-y-1 mb-12">
-          {[...navLinks, { label: 'Contact', href: '#contact' }].map(({ label, href }, i) => (
+          {[...navLinks, { key: 'contact', href: '#contact' }].map(({ key, href }, i) => (
             <a
-              key={label}
+              key={key}
               href={href}
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-4 py-3 group"
@@ -149,11 +164,19 @@ export default function Navbar() {
             >
               <span className="text-brand-gold/40 text-xs font-bold w-6">0{i + 1}</span>
               <span className="text-3xl font-extrabold text-white group-hover:text-brand-gold transition-colors">
-                {label}
+                {pick(lang, t[key])}
               </span>
             </a>
           ))}
         </nav>
+
+        {/* Language toggle */}
+        <button
+          onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
+          className="self-start inline-block text-xs font-bold uppercase tracking-wider text-white/60 border border-white/30 rounded px-3 py-2 mb-8 hover:text-white hover:border-white transition-colors"
+        >
+          {lang === 'en' ? 'हिंदी में देखें' : 'View in English'}
+        </button>
 
         {/* Contact details at bottom */}
         <div className="border-t border-white/10 pt-8 space-y-1">

@@ -2,19 +2,23 @@
 // Fix #19: Phone shown as placeholder with WhatsApp option noted
 import { useState } from 'react'
 import siteConfig from '../data/siteConfig'
+import translations from '../data/translations'
+import { useLanguage, pick } from '../context/LanguageContext'
 
 const projectTypes = [
-  'Office Fit-out',
-  'Residential Interior',
-  'Factory / Industrial Build',
-  'Repair & Renovation',
-  'Ground-up Construction',
-  'Other',
+  { en: 'Office Fit-out', hi: 'ऑफिस फिट-आउट' },
+  { en: 'Residential Interior', hi: 'आवासीय इंटीरियर' },
+  { en: 'Factory / Industrial Build', hi: 'फैक्ट्री / औद्योगिक निर्माण' },
+  { en: 'Repair & Renovation', hi: 'मरम्मत एवं नवीनीकरण' },
+  { en: 'Ground-up Construction', hi: 'शुरू से निर्माण' },
+  { en: 'Other', hi: 'अन्य' },
 ]
 
 const emptyForm = { name: '', phone: '', email: '', type: '', message: '' }
 
 export default function Contact() {
+  const { lang } = useLanguage()
+  const t = translations.contact
   const [form, setForm] = useState(emptyForm)
   const [submitted, setSubmitted] = useState(false)
 
@@ -35,12 +39,12 @@ export default function Contact() {
 
         {/* Fix #10: Headline answers "what happens next" */}
         <div className="mb-14">
-          <p className="section-label">Get in Touch</p>
+          <p className="section-label">{pick(lang, t.label)}</p>
           <h2 className="text-4xl font-extrabold text-white leading-tight mb-4">
-            Get Your Free Site Assessment<br />— We'll Call You Within 24 Hours
+            {pick(lang, t.heading)}
           </h2>
           <p className="text-white/50 max-w-xl">
-            Tell us about your project below. We'll assess it and give you a realistic ballpark on the call — no obligation.
+            {pick(lang, t.description)}
           </p>
         </div>
 
@@ -49,21 +53,21 @@ export default function Contact() {
           {/* Contact info */}
           <div>
             <h3 className="text-xl font-bold text-white mb-8">
-              Let's Build Something<br />Great Together
+              {pick(lang, t.infoHeading)}
             </h3>
 
             {[
-              { icon: PhoneIcon, label: 'Phone / WhatsApp', value: `${siteConfig.phone} · ${siteConfig.phone2}` },
-              { icon: MailIcon,  label: 'Email',            value: siteConfig.email },
-              { icon: PinIcon,   label: 'Location',         value: siteConfig.location },
-              { icon: ClockIcon, label: 'Response Time',    value: 'We call back within 24 hours' },
+              { icon: PhoneIcon, label: t.phoneLabel, value: `${siteConfig.phone} · ${siteConfig.phone2}` },
+              { icon: MailIcon,  label: t.emailLabel,    value: siteConfig.email },
+              { icon: PinIcon,   label: t.locationLabel, value: siteConfig.location },
+              { icon: ClockIcon, label: t.responseLabel, value: pick(lang, t.responseValue) },
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-4 mb-6">
                 <div className="w-11 h-11 bg-white/5 border border-brand-gold/30 rounded-lg flex items-center justify-center flex-shrink-0 text-brand-gold">
                   <item.icon />
                 </div>
                 <div>
-                  <strong className="block text-xs uppercase tracking-widest text-brand-gold mb-0.5">{item.label}</strong>
+                  <strong className="block text-xs uppercase tracking-widest text-brand-gold mb-0.5">{pick(lang, item.label)}</strong>
                   <span className="text-sm text-white/70">{item.value}</span>
                 </div>
               </div>
@@ -72,53 +76,53 @@ export default function Contact() {
 
           {/* Form */}
           <div className="bg-white rounded-lg p-8">
-            <h3 className="text-lg font-bold text-brand-black mb-6">Request a Free Consultation</h3>
+            <h3 className="text-lg font-bold text-brand-black mb-6">{pick(lang, t.formHeading)}</h3>
 
             {submitted ? (
               <div className="text-center py-12">
                 <div className="text-5xl mb-4">✅</div>
-                <p className="font-semibold text-brand-black">Request received!</p>
+                <p className="font-semibold text-brand-black">{pick(lang, t.submittedTitle)}</p>
                 <p className="text-sm text-gray-500 mt-1">
-                  We'll call you within 24 hours to discuss your project.
+                  {pick(lang, t.submittedBody)}
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Name</label>
-                    <input type="text" required placeholder="Your name"
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">{pick(lang, t.fieldName)}</label>
+                    <input type="text" required placeholder={pick(lang, t.fieldNamePh)}
                       value={form.name} onChange={set('name')}
                       className="w-full px-3.5 py-2.5 border border-gray-200 rounded text-sm bg-gray-50 focus:outline-none focus:border-brand-gold transition-colors" />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Phone</label>
-                    <input type="tel" required placeholder="+91 your number"
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">{pick(lang, t.fieldPhone)}</label>
+                    <input type="tel" required placeholder={pick(lang, t.fieldPhonePh)}
                       value={form.phone} onChange={set('phone')}
                       className="w-full px-3.5 py-2.5 border border-gray-200 rounded text-sm bg-gray-50 focus:outline-none focus:border-brand-gold transition-colors" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Email</label>
-                  <input type="email" required placeholder="you@example.com"
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">{pick(lang, t.fieldEmail)}</label>
+                  <input type="email" required placeholder={pick(lang, t.fieldEmailPh)}
                     value={form.email} onChange={set('email')}
                     className="w-full px-3.5 py-2.5 border border-gray-200 rounded text-sm bg-gray-50 focus:outline-none focus:border-brand-gold transition-colors" />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Project Type</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">{pick(lang, t.fieldType)}</label>
                   <select required value={form.type} onChange={set('type')}
                     className="w-full px-3.5 py-2.5 border border-gray-200 rounded text-sm bg-gray-50 text-gray-600 focus:outline-none focus:border-brand-gold transition-colors">
-                    <option value="" disabled>Select a service</option>
-                    {projectTypes.map((t) => <option key={t}>{t}</option>)}
+                    <option value="" disabled>{pick(lang, t.fieldTypePh)}</option>
+                    {projectTypes.map((pt) => <option key={pt.en} value={pt.en}>{pick(lang, pt)}</option>)}
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Project Brief</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">{pick(lang, t.fieldBrief)}</label>
                   <textarea required rows={4}
-                    placeholder="Location, approximate size, timeline, and any specific requirements..."
+                    placeholder={pick(lang, t.fieldBriefPh)}
                     value={form.message} onChange={set('message')}
                     className="w-full px-3.5 py-2.5 border border-gray-200 rounded text-sm bg-gray-50 focus:outline-none focus:border-brand-gold transition-colors resize-none" />
                 </div>
@@ -126,10 +130,10 @@ export default function Contact() {
                 {/* Fix #10: Clear CTA with next-step micro-copy */}
                 <button type="submit"
                   className="w-full bg-brand-black text-white font-semibold py-3.5 rounded text-sm hover:bg-brand-gold hover:text-brand-black transition-colors mt-1">
-                  Request My Free Consultation →
+                  {pick(lang, t.submit)}
                 </button>
                 <p className="text-xs text-gray-400 text-center mt-1">
-                  No obligation. We'll assess your project and give a ballpark figure on the call.
+                  {pick(lang, t.submitNote)}
                 </p>
               </form>
             )}
