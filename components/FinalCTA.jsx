@@ -7,7 +7,7 @@ export default function FinalCTA() {
   const t = translations.finalCta
 
   return (
-    <section className="py-20 bg-brand-black forest-texture">
+    <section className="py-10 md:py-20 bg-brand-black forest-texture">
       <div className="max-w-3xl mx-auto px-6 text-center">
         <h2 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-4">
           {pick(lang, t.heading)}

@@ -23,7 +23,7 @@ export default function Services() {
   const t = translations.services
 
   return (
-    <section id="services" className="py-24 bg-white">
+    <section id="services" className="py-12 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
         {/* Header — split layout */}

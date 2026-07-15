@@ -97,15 +97,16 @@ export default function Navbar() {
                   : 'border-white/30 text-white/70 hover:text-white hover:border-white'
               }`}
             >
-              {lang === 'en' ? 'हिं' : 'EN'}
+              {lang === 'en' ? 'हिंदी' : 'EN'}
             </button>
             <a
               href="#contact"
-              className={`text-[12px] font-bold uppercase tracking-wider px-5 py-2.5 rounded transition-colors ${
+              className={`text-[12px] font-bold uppercase tracking-wider px-5 py-2.5 rounded transition-all duration-300 ${
                 scrolled
-                  ? 'bg-brand-black text-white hover:bg-brand-gold hover:text-brand-black'
-                  : 'bg-white text-brand-black hover:bg-brand-gold'
+                  ? 'bg-brand-gold text-brand-black hover:bg-brand-gold-dark opacity-100 scale-100'
+                  : 'bg-white text-brand-black hover:bg-brand-gold opacity-0 scale-95 pointer-events-none'
               }`}
+              aria-hidden={!scrolled}
             >
               {pick(lang, t.getQuote)}
             </a>
@@ -137,23 +138,12 @@ export default function Navbar() {
 
       {/* ── Mobile full-screen overlay ── */}
       <div
-        className={`fixed inset-0 z-40 bg-brand-black forest-texture flex flex-col justify-center px-10 lg:hidden transition-all duration-400 ${
+        className={`fixed inset-0 z-40 bg-brand-black forest-texture flex flex-col px-10 pt-[88px] pb-10 overflow-y-auto lg:hidden transition-all duration-400 ${
           menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        {/* Close button */}
-        <button
-          onClick={() => setMenuOpen(false)}
-          aria-label="Close menu"
-          className="absolute top-6 right-6 w-10 h-10 flex items-center justify-center text-white/40 hover:text-white transition-colors"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-
         {/* Menu links */}
-        <nav className="space-y-1 mb-12">
+        <nav className="space-y-1 mb-10 mt-4">
           {[...navLinks, { key: 'contact', href: '#contact' }].map(({ key, href }, i) => (
             <a
               key={key}
@@ -179,8 +169,12 @@ export default function Navbar() {
         </button>
 
         {/* Contact details at bottom */}
-        <div className="border-t border-white/10 pt-8 space-y-1">
-          <p className="text-white/40 text-sm">{siteConfig.phone} · {siteConfig.phone2}</p>
+        <div className="mt-auto border-t border-white/10 pt-6 space-y-1">
+          <p className="text-white/40 text-sm">
+            <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} className="hover:text-white transition-colors">{siteConfig.phone}</a>
+            {' · '}
+            <a href={`tel:${siteConfig.phone2.replace(/\s/g, '')}`} className="hover:text-white transition-colors">{siteConfig.phone2}</a>
+          </p>
           <p className="text-white/40 text-sm">{siteConfig.email}</p>
           <p className="text-white/40 text-sm">{siteConfig.location}</p>
         </div>

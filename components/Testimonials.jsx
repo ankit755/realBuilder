@@ -7,7 +7,7 @@ export default function Testimonials() {
   const t = translations.testimonials
 
   return (
-    <section id="testimonials" className="py-24 bg-brand-offwhite">
+    <section id="testimonials" className="py-12 md:py-24 bg-brand-offwhite">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-14">
@@ -24,9 +24,7 @@ export default function Testimonials() {
         <div className="grid md:grid-cols-3 gap-6">
           {testimonials.map((item, i) => (
             <div key={item.id}
-              className={`bg-white rounded-xl p-7 shadow-sm border border-gray-100 flex flex-col ${
-                i === 1 ? 'md:translate-y-4' : ''
-              }`}
+              className="bg-white rounded-xl p-7 shadow-sm border border-gray-100 flex flex-col"
             >
               {/* Stars */}
               <div className="flex gap-0.5 mb-5">

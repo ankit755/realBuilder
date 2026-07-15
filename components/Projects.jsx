@@ -11,7 +11,7 @@ export default function Projects() {
   const t = translations.projects
 
   return (
-    <section id="projects" className="py-24 bg-brand-black">
+    <section id="projects" className="py-12 md:py-24 bg-brand-black">
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="mb-10">

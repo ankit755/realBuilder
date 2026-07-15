@@ -73,7 +73,7 @@ export default function LiveProjects() {
   const t = translations.liveProjects
 
   return (
-    <section id="live-projects" className="py-24 bg-brand-offwhite">
+    <section id="live-projects" className="py-12 md:py-24 bg-brand-offwhite">
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="mb-10">

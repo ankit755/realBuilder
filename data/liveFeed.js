@@ -23,7 +23,7 @@ const liveFeed = [
   {
     type: 'photo',
     src: '/site-progress-1.jpeg',
-    caption: { en: 'Bamboo scaffolding installation ahead of exterior work', hi: 'बाहरी काम से पहले बांस की स्कैफोल्डिंग लगाई जा रही है' },
+    caption: { en: 'Traditional bamboo scaffolding — OSHA-compliant method for exterior facade work on this residential project', hi: 'पारंपरिक बांस की स्कैफोल्डिंग — इस आवासीय प्रोजेक्ट के बाहरी अग्रभाग के काम के लिए OSHA-अनुपालन विधि' },
     status: { en: 'In Progress', hi: 'निर्माणाधीन' },
   },
   {

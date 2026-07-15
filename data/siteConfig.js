@@ -35,10 +35,10 @@ const siteConfig = {
 
   // ── Hero Stats ───────────────────────────
   stats: [
-    { value: '160+', label: { en: 'Projects Completed', hi: 'पूर्ण प्रोजेक्ट्स' } },
-    { value: '90+',  label: { en: 'Happy Clients', hi: 'संतुष्ट ग्राहक' } },
-    { value: '4+',   label: { en: 'Years Experience', hi: 'वर्षों का अनुभव' } },
-    { value: '4.9★', label: { en: 'Client Rating', hi: 'ग्राहक रेटिंग' } },
+    { value: '160+', label: { en: 'Projects Delivered', hi: 'पूर्ण प्रोजेक्ट्स' } },
+    { value: '90+',  label: { en: 'Repeat & Referred Clients', hi: 'दोबारा और रेफर्ड ग्राहक' } },
+    { value: '4+',   label: { en: 'Years in Business', hi: 'व्यापार में वर्ष' } },
+    { value: '4.9★', label: { en: 'Average Rating', hi: 'औसत रेटिंग' } },
   ],
 
   // ── Hero trust checkmarks ─────────────────

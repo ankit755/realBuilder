@@ -15,6 +15,7 @@ import FinalCTA from '../components/FinalCTA'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
 import BackToTop from '../components/BackToTop'
+import FloatingWhatsApp from '../components/FloatingWhatsApp'
 
 // JSON-LD — tells Google this is a local business with specific services
 const jsonLd = {
@@ -103,6 +104,7 @@ export default function Home() {
       </main>
       <Footer />
       <BackToTop />
+      <FloatingWhatsApp />
     </>
   )
 }

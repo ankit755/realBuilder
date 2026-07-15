@@ -4,39 +4,39 @@ import { useLanguage, pick } from '../context/LanguageContext'
 const steps = [
   {
     num: '01',
-    title: { en: 'Free Site Visit', hi: 'मुफ्त साइट विज़िट' },
-    desc: { en: 'We visit your site, walk through your requirements and budget. No cost, no obligation.',
-            hi: 'हम आपकी साइट पर आते हैं, आपकी आवश्यकताओं और बजट पर चर्चा करते हैं। कोई शुल्क नहीं, कोई बाध्यता नहीं।' },
+    title: { en: 'We Visit Your Site (Free)', hi: 'हम आपकी साइट पर आते हैं (मुफ्त)' },
+    desc: { en: 'We come to you, measure up, and understand exactly what you want. No cost, no commitment.',
+            hi: 'हम आपके पास आते हैं, माप लेते हैं, और समझते हैं कि आप वास्तव में क्या चाहते हैं। कोई शुल्क नहीं, कोई बाध्यता नहीं।' },
   },
   {
     num: '02',
-    title: { en: 'BOQ & Detailed Quotation', hi: 'बीओक्यू एवं विस्तृत कोटेशन' },
-    desc: { en: 'A full itemised Bill of Quantities — materials, labour, timeline — before anything begins. No hidden costs.',
-            hi: 'काम शुरू होने से पहले पूर्ण विस्तृत बिल ऑफ क्वांटिटी — सामग्री, श्रम, समय-सीमा। कोई छिपा हुआ खर्च नहीं।' },
+    title: { en: 'You Get a Fixed Quote', hi: 'आपको फिक्स्ड कोटेशन मिलता है' },
+    desc: { en: 'A detailed written quote with every cost line itemised. No surprises later — what we quote is what you pay.',
+            hi: 'हर खर्च की लाइन के साथ विस्तृत लिखित कोटेशन। बाद में कोई आश्चर्य नहीं — जो हम कोटेशन देते हैं, वही आप चुकाते हैं।' },
   },
   {
     num: '03',
-    title: { en: 'Material Selection', hi: 'सामग्री चयन' },
-    desc: { en: 'You approve every material against our standards before we procure — no surprise substitutions.',
-            hi: 'खरीद से पहले आप हमारे मानकों के अनुसार हर सामग्री को मंज़ूरी देते हैं — कोई अनचाहा बदलाव नहीं।' },
+    title: { en: 'We Choose Materials Together', hi: 'हम साथ मिलकर सामग्री चुनते हैं' },
+    desc: { en: 'You approve every brand and finish before we buy anything. No substitutions without your say-so.',
+            hi: 'हम कुछ भी खरीदने से पहले आप हर ब्रांड और फिनिश को मंज़ूरी देते हैं। आपकी अनुमति के बिना कोई बदलाव नहीं।' },
   },
   {
     num: '04',
-    title: { en: 'Execution & Daily Updates', hi: 'क्रियान्वयन एवं दैनिक अपडेट' },
-    desc: { en: "Work begins on schedule. You get daily progress photos, not just milestone updates. We're on site every day, not a sub.",
-            hi: 'काम समय पर शुरू होता है। आपको केवल मील के पत्थर पर ही नहीं, बल्कि रोज़ाना प्रगति की तस्वीरें मिलती हैं। हम हर दिन खुद साइट पर मौजूद रहते हैं, कोई सबकॉन्ट्रैक्टर नहीं।' },
+    title: { en: 'Daily WhatsApp Updates', hi: 'रोज़ाना व्हाट्सएप अपडेट' },
+    desc: { en: "Photos and progress notes every evening. You always know exactly what happened on site today.",
+            hi: 'हर शाम फोटो और प्रगति नोट्स। आप हमेशा जानते हैं कि आज साइट पर क्या हुआ।' },
   },
   {
     num: '05',
-    title: { en: 'Final Inspection & Handover', hi: 'अंतिम निरीक्षण एवं हैंडओवर' },
-    desc: { en: 'Final walkthrough together, snag list cleared, keys handed over. You move in with full peace of mind.',
-            hi: 'साथ में अंतिम निरीक्षण, सभी कमियां दूर, चाबियां सौंपी जाती हैं। आप पूरी मानसिक शांति के साथ प्रवेश करते हैं।' },
+    title: { en: 'Walkthrough & Sign-Off', hi: 'वॉकथ्रू और साइन-ऑफ' },
+    desc: { en: "We walk every room with you before we call it done. Nothing is signed off until you're satisfied.",
+            hi: 'काम पूरा कहने से पहले हम आपके साथ हर कमरे में चलते हैं। जब तक आप संतुष्ट नहीं होते, साइन-ऑफ नहीं होता।' },
   },
   {
     num: '06',
-    title: { en: 'Post-Handover Support', hi: 'हैंडओवर के बाद सहयोग' },
-    desc: { en: "Every project includes a 90-day defect liability period. If anything isn't right, we fix it — no arguments, no extra invoice.",
-            hi: 'हर प्रोजेक्ट में 90-दिन की दोष दायित्व अवधि शामिल है। कुछ भी सही न हो तो हम उसे ठीक करते हैं — कोई बहस नहीं, कोई अतिरिक्त बिल नहीं।' },
+    title: { en: '90-Day Support', hi: '90-दिन का सहयोग' },
+    desc: { en: "Any snag, any issue — call us and we're back on site within 48 hours. No arguments, no extra invoice.",
+            hi: 'कोई भी समस्या — हमें कॉल करें और हम 48 घंटे के भीतर साइट पर वापस। कोई बहस नहीं, कोई अतिरिक्त बिल नहीं।' },
     highlight: true,
   },
 ]
@@ -46,7 +46,7 @@ export default function Process() {
   const t = translations.process
 
   return (
-    <section id="process" className="py-24 bg-white">
+    <section id="process" className="py-12 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-14">

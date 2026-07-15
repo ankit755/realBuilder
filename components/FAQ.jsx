@@ -9,7 +9,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0)
 
   return (
-    <section id="faq" className="py-24 bg-brand-offwhite">
+    <section id="faq" className="py-12 md:py-24 bg-brand-offwhite">
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
 
         <div className="mb-12 text-center">
