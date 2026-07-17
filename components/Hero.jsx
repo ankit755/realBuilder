@@ -7,7 +7,7 @@ export default function Hero() {
   const t = translations.hero
 
   return (
-    <section id="home" className="relative min-h-screen flex flex-col justify-end pt-[72px] pb-10 md:pb-24">
+    <section id="home" className="relative lg:min-h-screen flex flex-col justify-start lg:justify-end pt-[72px] pb-12 lg:pb-24">
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -27,7 +27,7 @@ export default function Hero() {
       </div>
 
       {/* Main content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 w-full mt-8 lg:mt-0">
         {/* Label */}
         <div className="flex items-center gap-3 mb-4 md:mb-6">
           <span className="w-6 md:w-8 h-px bg-brand-gold" />
